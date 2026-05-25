@@ -5,7 +5,8 @@ from data.locators import (
     ForgotPasswordPageLocators,
 )
 from data.test_data import Urls, TestUser
-from conftest import wait_and_click, wait_and_fill, wait_visible
+from helpers import wait_and_click, wait_and_fill, wait_visible, wait_overlay_disappear
+
 
 
 def login(driver, email, password):
@@ -45,6 +46,7 @@ class TestLogin:
         # Вход через ссылку "Войти" в форме регистрации
 
         driver.get(Urls.REGISTER_PAGE)
+        wait_overlay_disappear(driver)
         wait_and_click(driver, RegisterPageLocators.LOGIN_LINK)
 
         wait_visible(driver, LoginPageLocators.LOGIN_FORM_HEADER)

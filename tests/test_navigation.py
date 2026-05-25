@@ -3,8 +3,8 @@ from selenium.webdriver.support import expected_conditions as EC
 
 from data.locators import MainPageLocators, LoginPageLocators, AccountPageLocators
 from data.test_data import Urls, TestUser
-from conftest import (
-    wait_and_click, wait_and_fill, wait_visible, wait_overlay_disappear, TIMEOUT,
+from helpers import (
+    wait_and_click, wait_and_fill, wait_visible, TIMEOUT,
 )
 
 
@@ -17,7 +17,7 @@ def login_via_personal_account(driver):
     wait_and_fill(driver, LoginPageLocators.PASSWORD_INPUT, TestUser.PASSWORD)
     wait_and_click(driver, LoginPageLocators.LOGIN_BUTTON)
     wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
-    wait_overlay_disappear(driver)
+    
 
 
 class TestNavigation:
@@ -42,7 +42,7 @@ class TestNavigation:
 
         wait_and_click(driver, MainPageLocators.PERSONAL_ACCOUNT_BUTTON)
         WebDriverWait(driver, TIMEOUT).until(EC.url_contains("/account"))
-        wait_overlay_disappear(driver)                           # ← добавили
+                                
 
         wait_and_click(driver, MainPageLocators.CONSTRUCTOR_BUTTON)
         wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
@@ -56,7 +56,7 @@ class TestNavigation:
 
         wait_and_click(driver, MainPageLocators.PERSONAL_ACCOUNT_BUTTON)
         WebDriverWait(driver, TIMEOUT).until(EC.url_contains("/account"))
-        wait_overlay_disappear(driver)                           # ← добавили
+        
 
         wait_and_click(driver, MainPageLocators.LOGO)
         wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
@@ -70,7 +70,7 @@ class TestNavigation:
 
         wait_and_click(driver, MainPageLocators.PERSONAL_ACCOUNT_BUTTON)
         WebDriverWait(driver, TIMEOUT).until(EC.url_contains("/account"))
-        wait_overlay_disappear(driver)                           # ← добавили
+        
 
         wait_and_click(driver, AccountPageLocators.LOGOUT_BUTTON)
         WebDriverWait(driver, TIMEOUT).until(EC.url_contains("/login"))
