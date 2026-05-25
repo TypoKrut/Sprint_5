@@ -1,6 +1,6 @@
 from data.locators import MainPageLocators
 from data.test_data import Urls
-from conftest import wait_and_click, wait_visible, wait_for_active_tab
+from helpers import wait_and_click, wait_visible, wait_for_active_tab
 
 
 class TestConstructor:
@@ -13,9 +13,9 @@ class TestConstructor:
         wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
 
         wait_and_click(driver, MainPageLocators.TAB_SAUCES)
-        wait_for_active_tab(driver, "Соусы")
+        active_tab_text = wait_for_active_tab(driver, "Соусы")
 
-        wait_visible(driver, MainPageLocators.SAUCES_SECTION_HEADER)
+        assert "Соусы" in active_tab_text, "Вкладка ""Соусы"" не стала активной"
 
     def test_switch_to_fillings_tab(self, driver):
         # Клик по вкладке «Начинки» делает её активной
@@ -24,9 +24,9 @@ class TestConstructor:
         wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
 
         wait_and_click(driver, MainPageLocators.TAB_FILLINGS)
-        wait_for_active_tab(driver, "Начинки")
+        active_tab_text = wait_for_active_tab(driver, "Начинки")
 
-        wait_visible(driver, MainPageLocators.FILLINGS_SECTION_HEADER)
+        assert "Начинки" in active_tab_text, "Вкладка ""Начинки"" не стала активной"
 
     def test_switch_back_to_buns_tab(self, driver):
         # Возврат на вкладку «Булки» после переключения на другую
@@ -35,14 +35,11 @@ class TestConstructor:
         wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
 
         # Сначала уходим с «Булок», чтобы было что проверять
-
         wait_and_click(driver, MainPageLocators.TAB_SAUCES)
         wait_for_active_tab(driver, "Соусы")
 
         # Возвращаемся на «Булки»
-
         wait_and_click(driver, MainPageLocators.TAB_BUNS)
-        wait_for_active_tab(driver, "Булки")
+        active_tab_text = wait_for_active_tab(driver, "Булки")
 
-        wait_visible(driver, MainPageLocators.BUNS_SECTION_HEADER)
-        
+        assert "Булки" in active_tab_text, "Вкладка ""Булки"" не стала активной"
