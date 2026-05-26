@@ -75,4 +75,7 @@ class TestNavigation:
         wait_and_click(driver, AccountPageLocators.LOGOUT_BUTTON)
         WebDriverWait(driver, TIMEOUT).until(EC.url_contains("/login"))
         wait_visible(driver, LoginPageLocators.LOGIN_FORM_HEADER)
+
+        assert "/login" in driver.current_url, \
+            f"После выхода ожидалась страница входа, получен: {driver.current_url}"
         

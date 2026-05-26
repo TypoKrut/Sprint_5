@@ -5,7 +5,7 @@ from data.locators import (
     ForgotPasswordPageLocators,
 )
 from data.test_data import Urls, TestUser
-from helpers import wait_and_click, wait_and_fill, wait_visible, wait_overlay_disappear
+from helpers import wait_and_click, wait_and_fill, wait_visible
 
 
 
@@ -31,6 +31,9 @@ class TestLogin:
 
         wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
 
+        assert driver.current_url.rstrip("/") == Urls.MAIN_PAGE.rstrip("/"), \
+            "После входа не открылась главная страница"
+
     def test_login_via_personal_account_button(self, driver):
         # Вход через кнопку "Личный кабинет" в шапке
 
@@ -42,11 +45,14 @@ class TestLogin:
 
         wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
 
+        assert driver.current_url.rstrip("/") == Urls.MAIN_PAGE.rstrip("/"), \
+            "После входа не открылась главная страница"
+
     def test_login_via_register_form_link(self, driver):
         # Вход через ссылку "Войти" в форме регистрации
 
         driver.get(Urls.REGISTER_PAGE)
-        wait_overlay_disappear(driver)
+        
         wait_and_click(driver, RegisterPageLocators.LOGIN_LINK)
 
         wait_visible(driver, LoginPageLocators.LOGIN_FORM_HEADER)
@@ -54,14 +60,21 @@ class TestLogin:
 
         wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
 
+        assert driver.current_url.rstrip("/") == Urls.MAIN_PAGE.rstrip("/"), \
+            "После входа не открылась главная страница"
+
     def test_login_via_forgot_password_form_link(self, driver):
         # Вход через ссылку "Войти" в форме восстановления пароля
         
         driver.get(Urls.FORGOT_PASSWORD_PAGE)
+        
         wait_and_click(driver, ForgotPasswordPageLocators.LOGIN_LINK)
 
         wait_visible(driver, LoginPageLocators.LOGIN_FORM_HEADER)
         login(driver, TestUser.EMAIL, TestUser.PASSWORD)
 
         wait_visible(driver, MainPageLocators.HEADER_ASSEMBLE_BURGER)
+
+        assert driver.current_url.rstrip("/") == Urls.MAIN_PAGE.rstrip("/"), \
+            "После входа не открылась главная страница"
         
